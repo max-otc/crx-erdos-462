@@ -8,7 +8,7 @@ commit f606af1), copied verbatim as `FC_erdos_462`.
 
 `PrimesInShortIntervals` says that `[x, x + C √x (log x)²]` contains a prime for all large `x`.
 It follows from the Riemann hypothesis by von Koch's bound `ψ(x) = x + O(√x (log x)²)`
-(Cramér 1920 gives the sharper length `C √x log x`); that implication is not proved here.
+(Cramér 1920 gives the sharper length `C √x log x`); that implication is proved in `AbcCond/Erdos462RH.lean`, through the library `RHShortPrimes`.
 A prime `p` in the interval contributes `p.minFac / p = 1` to the sum.
 -/
 
