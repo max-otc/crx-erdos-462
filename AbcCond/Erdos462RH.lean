@@ -1,5 +1,9 @@
-import AbcCond.Erdos462
-import RHShortPrimes
+module
+
+public import AbcCond.Erdos462
+public import RHShortPrimes
+
+@[expose] public section
 
 /-!
 # Erdős Problem 462 under the Riemann hypothesis

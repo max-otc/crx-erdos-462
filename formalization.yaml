@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 462 from the Riemann hypothesis"
+  description: "A Lean 4 proof that the Riemann hypothesis (Mathlib's RiemannHypothesis) implies Erdős Problem 462 in its formal-conjectures form: with p(n) the least prime factor of n, there are C, c > 0 such that the sum of p(n)/n over x ≤ n ≤ x + C√x(log x)² is at least c for all large x. In this literal reading the sum runs over every n in the interval, so one prime in the interval contributes 1. Under the Riemann hypothesis von Koch's bound ψ(x) = x + O(√x (log x)²) gives such a prime for all large x; the Lean library RHShortPrimes proves this from the first Riesz explicit formula for ζ in Tau Ceti and Mathlib's Chebyshev functions. The result is conditional on the Riemann hypothesis."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N05"
+    - "11M26"
+sources:
+  - title: "Sur la distribution des nombres premiers"
+    authors:
+      - "H. von Koch"
+    type: "article"
+    id: "Acta Math. 24 (1901), 159-182"
+    relationship: "adapts"
+    note: "Under the Riemann hypothesis, ψ(x) = x + O(√x (log x)²); the Lean proof derives this bound and the prime in [x, x + C√x(log x)²] from it."
+  - title: "Some theorems concerning prime numbers"
+    authors:
+      - "H. Cramér"
+    type: "article"
+    id: "Ark. Mat. Astron. Fys. 15 (1920), no. 5"
+    relationship: "background"
+    note: "Under the Riemann hypothesis, primes in every interval [x, x + C√x log x]; the shorter length is not needed here."
+  - title: "Erdős Problem 462"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/462"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/462.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos462.erdos_462`. The conclusions of the compared theorems are copied verbatim from these statements."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: "Lean dependency of the proof (commit 1fb0789b): the first Riesz explicit formula for ζ, its bound under a zero-free half-plane, and zero counts in unit height bands."
+  - id: "https://github.com/max-otc/rh-short-primes"
+    relationship: "other"
+    note: "The library RHShortPrimes of this repository, also published on its own."
+  - id: "https://github.com/leanprover-community/riemann-hypothesis"
+    relationship: "other"
+    note: "L. Alpöge (20 November 2026): a Lean development that proves Mathlib's RiemannHypothesis. This repository does not import it; the compared theorem keeps RiemannHypothesis as a hypothesis."
+status:
+  scope: "Erdős Problem 462 (formal-conjectures erdos_462, literal reading), conditional on the Riemann hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos462.erdos_462_of_riemannHypothesis"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "None in the conclusion: it is the formal-conjectures statement, verbatim. In this literal reading the sum runs over every n in the interval, including primes; the hypothesis is Mathlib's RiemannHypothesis."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

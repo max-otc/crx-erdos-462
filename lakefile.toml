@@ -1,5 +1,5 @@
 name = "AbcCond"
-defaultTargets = ["AbcCond"]
+defaultTargets = ["AbcCond", "RHShortPrimes", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -16,6 +16,12 @@ name = "AbcCond"
 
 [[lean_lib]]
 name = "RHShortPrimes"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
 
 # Tau Ceti's public artifact cache (read only), used by `lake cache get` in the README.
 [[cache.service]]

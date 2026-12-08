@@ -1,2 +1,4 @@
-import AbcCond.Erdos462
-import AbcCond.Erdos462RH
+module
+
+public import AbcCond.Erdos462
+public import AbcCond.Erdos462RH
